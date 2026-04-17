@@ -1,0 +1,12 @@
+# Conda
+.conda/
+.anaconda/
+pkgs/
+envs/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
