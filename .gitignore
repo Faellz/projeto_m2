@@ -10,3 +10,10 @@ __pycache__/
 
 # VS Code
 .vscode/
+
+# ignora tudo fora do projeto que o VS Code puxa
+*
+!*/
+!*.py
+!*.md
+!*.json
