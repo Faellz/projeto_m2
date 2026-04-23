@@ -20,3 +20,20 @@ def transform_silver(df_vendas, df_produto, df_filial):
     except Exception as e:
         logging.error(f"Erro no Silver: {e}")
         raise
+
+    
+# def transform_gold(df):
+#     try:
+#         logging.info("Criando camada Gold...")
+
+#         df_gold = df.groupby(
+#             ['mes', 'brick', 'categoria']
+#         ).agg(
+#             vendas_total=('valor_total', 'sum')
+#         ).reset_index()
+
+#         return df_gold
+
+#     except Exception as e:
+#         logging.error(f"Erro no Gold: {e}")
+#         raise    
