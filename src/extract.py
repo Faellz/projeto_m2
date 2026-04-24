@@ -5,9 +5,9 @@ def extract_data():
     try:
         logging.info("Extraindo Dados...")
         
-        df_vendas = pd.read_csv("data/fato_vendas.csv")
-        df_produto = pd.read_csv("data/dim_produtos.csv")
-        df_filial = pd.read_csv("data/dim_filial.csv")
+        df_vendas = pd.read_csv("data/raw/fato_vendas.csv")
+        df_produto = pd.read_csv("data/raw/dim_produtos.csv")
+        df_filial = pd.read_csv("data/raw/dim_filial.csv")
         
         return df_vendas, df_produto, df_filial
 

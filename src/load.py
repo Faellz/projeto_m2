@@ -26,3 +26,20 @@ def load_to_postgres(df, table_name):
     except Exception as e:
         logging.error(f"Erro no load: {e}")
         raise
+
+    
+# Carregando dados raw [BRONZE]
+def load_bronze(df_vendas, df_produto, df_filial):
+    load_to_postgres(df_vendas, "bronze.fato_vendas")
+    load_to_postgres(df_produto, "bronze.dim_produto")
+    load_to_postgres(df_filial, "bronze.dim_filial")
+    
+
+# Carregar no tratamento [SILVER]
+def load_silver(df_silver):
+    load_to_postgres(df_silver, "silver.vendas")    
+    
+
+# Carregar [GOLD]
+def load_gold(df_gold):
+    load_to_postgres(df_gold, "gold.vendas_agg")       
