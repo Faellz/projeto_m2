@@ -1,21 +1,57 @@
 import psycopg2
 import logging
 
-def load_to_postgres(df, table_name):
+
+def conectar():
+    return psycopg2.connect(
+        dbname="projeto_m2",
+        user="postgres",
+        password="159632",
+        host="localhost",
+        port="5432"
+    )
+
+
+def truncate_tables():
     try:
-        conn = psycopg2.connect(
-            dbname="projeto_m2",
-            user="postgres",
-            password="159632",
-            host="localhost",
-            port="5432"
-        )
+        conn = conectar()
         cursor = conn.cursor()
 
+        cursor.execute("""
+            TRUNCATE TABLE
+                bronze.fato_vendas,
+                bronze.dim_produto,
+                bronze.dim_filial,
+                silver.vendas,
+                gold.vendas_agg;
+        """)
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+        logging.info("Tabelas limpas com sucesso.")
+
+    except Exception as e:
+        logging.error(f"Erro ao limpar tabelas: {e}")
+        raise
+
+
+def load_to_postgres(df, table_name):
+    try:
+        conn = conectar()
+        cursor = conn.cursor()
+
+        columns = ', '.join(df.columns)
+        values = ', '.join(['%s'] * len(df.columns))
+
+        query = f"""
+            INSERT INTO {table_name} ({columns})
+            VALUES ({values})
+        """
+
         for _, row in df.iterrows():
-            cursor.execute(f"""
-                INSERT INTO {table_name} VALUES %s
-            """, (tuple(row),))
+            cursor.execute(query, tuple(row))
 
         conn.commit()
         cursor.close()
@@ -24,7 +60,7 @@ def load_to_postgres(df, table_name):
         logging.info(f"Dados carregados na tabela {table_name}")
 
     except Exception as e:
-        logging.error(f"Erro no load: {e}")
+        logging.error(f"Erro no load ({table_name}): {e}")
         raise
 
     
