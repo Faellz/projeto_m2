@@ -89,7 +89,7 @@ Tabela:
 
 3 - Instalar dependências (requirements.txt)
 
-4 - Configurar PostgreSQL
+4 - Configurar PostgreSQL (pgAdmin v9.9+)
     
 4.1 - Criar banco: 
     
